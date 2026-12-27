@@ -14,8 +14,6 @@ button{min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-we
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .err{color:var(--red)}
 .paper{background:var(--paper);color:var(--pink);transition:clip-path .7s var(--ease)}
-.plane{position:relative;background:var(--paper);clip-path:polygon(38% 50%,50% 0,62% 50%,100% 100%,58% 88%,50% 100%,42% 88%,0 100%)}
-.plane::after{content:"";position:absolute;inset:0 0 0 50%;background:var(--fold)}
 .field{width:100%;min-height:44px;border:0;border-bottom:2px solid currentColor;background:none;border-radius:0;padding:8px 0}
 ::placeholder{color:color-mix(in srgb,currentColor 55%,transparent);opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,17 +26,29 @@ button{min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-we
 .sheet textarea{flex:1;min-height:220px;width:100%;resize:none;border:0;background:none;padding:0;font-size:var(--aq);font-weight:var(--w);line-height:var(--lead);letter-spacing:var(--track);outline-offset:8px}
 .row{display:flex;gap:16px;align-items:center;justify-content:space-between}
 #count{flex:none;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
-#send{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:72px;font-size:34px;font-weight:var(--w);letter-spacing:var(--track);text-align:left}
-#send i{flex:none;width:40px;height:46px;transform:rotate(48deg)}
-#fold{height:430px;margin:20px -20px 0}
-#fold.go .plane{height:100%;animation:origami 1.9s var(--ease) both}#fold.go .plane::after{animation:flap 1.9s linear both}
-@keyframes origami{0%{clip-path:polygon(0 0,50% 0,100% 0,100% 50%,100% 100%,50% 100%,0 100%,0 50%);transform:none}
-28%{clip-path:polygon(0 38%,50% 0,100% 38%,100% 55%,100% 100%,50% 100%,0 100%,0 55%);transform:none}
-58%{clip-path:polygon(38% 50%,50% 0,62% 50%,100% 100%,58% 88%,50% 100%,42% 88%,0 100%);transform:none}
-74%{clip-path:polygon(38% 50%,50% 0,62% 50%,100% 100%,58% 88%,50% 100%,42% 88%,0 100%);transform:translate(-8%,8%) rotate(48deg) scale(.7)}
-100%{clip-path:polygon(38% 50%,50% 0,62% 50%,100% 100%,58% 88%,50% 100%,42% 88%,0 100%);transform:translate(130%,-110%) rotate(48deg) scale(.5)}}
-@keyframes flap{0%,30%{opacity:0}50%,100%{opacity:1}}
-#done{position:relative;padding-top:300px}#done .plane{position:absolute;top:0;right:-10px;width:240px;height:275px;transform:rotate(48deg)}
+#send{display:flex;align-items:flex-end;gap:4px;width:fit-content;margin:24px 0 0 auto;padding:0 2px 10px 4px;border-bottom:2px solid currentColor;font-size:34px;line-height:1;font-weight:var(--w);letter-spacing:var(--track);transition:opacity .2s}
+#send span{padding-bottom:2px}
+#send svg{flex:none;width:78px;height:auto;margin-bottom:4px;overflow:visible;transition:transform .4s var(--ease)}
+.pp{fill:var(--paper)}.ps{fill:var(--fold)}
+.eg{fill:none;stroke:color-mix(in srgb,var(--pink) 28%,transparent);stroke-width:2;stroke-linejoin:round}
+#send:not(:disabled):hover svg,#send:not(:disabled):focus-visible svg{transform:translate(6px,-8px) rotate(-4deg)}
+#send:not(:disabled):hover{text-decoration:none}
+#send:disabled{opacity:.38}
+#fold{height:430px;margin:20px -20px 0;position:relative}
+#fold .fs{position:absolute;inset:0;padding:64px 44px;background:var(--paper);color:var(--pink);transform-origin:50% 50%}
+#fold .ft{max-height:100%;overflow:hidden;font-size:var(--aq);font-weight:var(--w);line-height:var(--lead);letter-spacing:var(--track);white-space:pre-wrap}
+#fold i{position:absolute;inset:0;opacity:0}
+#fold .c1{background:var(--paper);filter:brightness(.9);clip-path:polygon(2.1% 38.2%,97.7% 3.6%,22.8% 54.6%)}
+#fold .c2{background:var(--fold);filter:brightness(.5);clip-path:polygon(22.8% 54.6%,97.7% 3.6%,30.9% 65.1%)}
+#fold .c3{background:var(--fold);filter:brightness(.62);clip-path:polygon(22.1% 54.6%,30.9% 65.1%,38.1% 80.9%,22.1% 92.4%)}
+#fold.go .fs{animation:fold 2.4s var(--ease) both}#fold.go .ft{animation:fade .5s ease both}#fold.go i{animation:crease 2.4s linear both}
+@keyframes fold{0%{clip-path:polygon(0 0,100% 0,100% 100%,60% 100%,0 100%,0 50%);transform:none}
+30%{clip-path:polygon(0 24%,78% 0,100% 72%,56% 100%,14% 100%,10% 52%);transform:none}
+50%{clip-path:polygon(2.1% 38.2%,97.7% 3.6%,49.6% 96.7%,38.1% 80.9%,22.1% 92.4%,22.1% 54.6%);transform:scale(.92,.5)}
+62%{clip-path:polygon(2.1% 38.2%,97.7% 3.6%,49.6% 96.7%,38.1% 80.9%,22.1% 92.4%,22.1% 54.6%);transform:translate(-6%,6%) scale(.6,.33)}
+100%{clip-path:polygon(2.1% 38.2%,97.7% 3.6%,49.6% 96.7%,38.1% 80.9%,22.1% 92.4%,22.1% 54.6%);transform:translate(140%,-160%) scale(.28,.16)}}
+@keyframes fade{to{opacity:0}}@keyframes crease{0%,34%{opacity:0}50%,100%{opacity:1}}
+#done{position:relative;padding-top:250px}#done .dplane{position:absolute;top:40px;right:0;width:min(280px,70%);height:auto;overflow:visible}
 #done h2{font-size:min(var(--at),15vw);outline:0}#done p{margin-top:14px;color:var(--dim)}#done button{font-size:22px;margin-top:20px;text-decoration:underline;text-underline-offset:6px}
 #closed{padding-top:80px}#closed h2{font-size:40px}
 #mine{margin-top:48px}#mine h2{font-size:14px;letter-spacing:-.02em;margin-bottom:8px}#mine p{padding:9px 0;border-top:1px solid var(--line);font-weight:600;white-space:pre-wrap;line-height:1.35}
@@ -51,10 +61,24 @@ button{min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-we
       <div class="row"><input class="field" id="name" maxlength="20" autocomplete="nickname" aria-label="이름 (선택)" placeholder="이름 (선택)"><span id="count">0/500</span></div>
     </div>
     <p class="err" id="askErr" role="alert"></p>
-    <button id="send"><span id="sendT">접어서 보내기</span><i class="plane" aria-hidden="true"></i></button>
+    <button id="send"><span id="sendT">보내기</span>
+      <svg viewBox="56 44 562 304" aria-hidden="true" focusable="false">
+        <path class="ps" d="M180 210 230 242 270 290 180 325Z" style="filter:brightness(.62)"/>
+        <path class="ps" d="M185 210 605 55 230 242Z" style="filter:brightness(.5)"/>
+        <path class="pp" d="M68 160 605 55 185 210Z" style="filter:brightness(.9)"/>
+        <path class="pp" d="M230 242 605 55 335 338Z"/>
+        <path class="eg" d="M68 160 605 55 185 210ZM230 242 605 55 335 338ZM180 210 180 325 270 290"/>
+      </svg>
+    </button>
   </form>
-  <div id="fold" hidden aria-hidden="true"><div class="plane"></div></div>
-  <section id="done" hidden><div class="plane" aria-hidden="true"></div><h2 tabindex="-1" id="doneT">질문이 도착했어요</h2><p>보내 주셔서 고맙습니다.</p><button id="again" type="button">하나 더 묻기</button></section>
+  <div id="fold" hidden aria-hidden="true"><div class="fs"><p class="ft" id="foldT"></p><i class="c1"></i><i class="c2"></i><i class="c3"></i></div></div>
+  <section id="done" hidden><svg class="dplane" viewBox="56 44 562 304" aria-hidden="true" focusable="false">
+        <path class="ps" d="M180 210 230 242 270 290 180 325Z" style="filter:brightness(.62)"/>
+        <path class="ps" d="M185 210 605 55 230 242Z" style="filter:brightness(.5)"/>
+        <path class="pp" d="M68 160 605 55 185 210Z" style="filter:brightness(.9)"/>
+        <path class="pp" d="M230 242 605 55 335 338Z"/>
+        <path class="eg" d="M68 160 605 55 185 210ZM230 242 605 55 335 338ZM180 210 180 325 270 290"/>
+      </svg><h2 tabindex="-1" id="doneT">질문이 도착했어요</h2><p>보내 주셔서 고맙습니다.</p><button id="again" type="button">하나 더 묻기</button></section>
   <section id="closed" hidden><h2>지금은 질문을 받지 않아요</h2></section>
   <section id="mine" hidden><h2>내가 보낸 질문</h2><div></div></section>
 </main>
@@ -153,10 +177,10 @@ $('form').onsubmit = async e => {
   try {
     await call('submitQuestion', $('name').value.trim(), t);
     if (live) { store.set('qna-draft', ''); store.set('qna-mine', [t, ...store.get('qna-mine', [])].slice(0, 20)) } else mine.demo.unshift(t);
-    $('text').value = ''; askView('fold'); $('fold').className = 'go';
-    setTimeout(() => { askView('done'); mine(); $('doneT').focus() }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 1850);
+    $('foldT').textContent = t; $('text').value = ''; askView('fold'); $('fold').className = ''; void $('fold').offsetWidth; $('fold').className = 'go';
+    setTimeout(() => { askView('done'); mine(); $('doneT').focus() }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 2450);
   } catch (x) { $('askErr').textContent = '보내지 못했어요. 적은 글은 그대로 있으니 다시 눌러 주세요. (' + msg(x) + ')' }
-  sending = false; $('sendT').textContent = '접어서 보내기'; count();
+  sending = false; $('sendT').textContent = '보내기'; count();
 };
 $('again').onclick = () => { askView(D.open ? 'form' : 'closed'); $('text').focus() };
 
